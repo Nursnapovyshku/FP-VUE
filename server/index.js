@@ -1,3 +1,4 @@
+﻿import projectRoutes from './projects.js'
 import express from 'express'
 import jwt from 'jsonwebtoken'
 import bcrypt from 'bcryptjs'
@@ -74,4 +75,6 @@ app.put('/api/users/me', auth, (req, res) => {
   sendUser(res, byId.get(req.user.id))
 })
 
+projectRoutes(app, db, auth)
 app.listen(3000, () => console.log('API: http://localhost:3000'))
+

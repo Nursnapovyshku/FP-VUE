@@ -1,0 +1,21 @@
+import axios from 'axios'
+
+const api = axios.create({ baseURL: '/api' })
+
+api.interceptors.request.use((config) => {
+  const token = localStorage.getItem('token')
+  if (token) config.headers.Authorization = `Bearer ${token}`
+  return config
+})
+
+api.interceptors.response.use(
+  (response) => response.data,
+  (error) => {
+    if (error.response?.status === 401 && !error.config.url.includes('/auth/login')) {
+      localStorage.removeItem('token')
+      window.location.assign('/login')
+    }
+    return Promise.reject(new Error(error.response?.data?.message || 'Server is unavailable'))
+  }
+)
+export default api

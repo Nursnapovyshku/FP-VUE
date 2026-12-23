@@ -1,0 +1,1 @@
+<template><footer class="page"><b>TeamUp</b>: find teammates for your project. <RouterLink to="/projects">Projects</RouterLink> · <RouterLink to="/people">People</RouterLink> · © 2026</footer></template>

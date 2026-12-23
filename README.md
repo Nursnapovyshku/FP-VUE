@@ -1,5 +1,17 @@
-# Vue 3 + Vite
+# TeamUp
+Requires Node.js 22.13+.
 
-This template should help get you started developing with Vue 3 in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
+    npm install
+    npm run dev:all
 
-Learn more about IDE Support for Vue in the [Vue Docs Scaling up Guide](https://vuejs.org/guide/scaling-up/tooling.html#ide-support).
+Open http://localhost:5173. Admin: admin@teamup.test / DemoPass123!
+
+## API
+- POST /api/auth/register {name,email,password,role} -> {data:{user,token}}
+- POST /api/auth/login {email,password} -> {data:{user,token}}
+- GET /api/auth/me (Bearer token) -> {data:user}
+- Errors: {message}
+- GET /api/users, GET /api/users/:id -> {data}
+- PUT /api/users/me (token) {name,bio,university,location,github,skills,interests}
+
+Demo: participant@teamup.test, owner@teamup.test, admin@teamup.test (DemoPass123!)

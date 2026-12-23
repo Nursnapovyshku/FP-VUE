@@ -1,7 +1,4 @@
-import vue from '@vitejs/plugin-vue'
 import { defineConfig } from 'vite'
-
-// https://vite.dev/config/
-export default defineConfig({
-  plugins: [vue()],
-})
+import vue from '@vitejs/plugin-vue'
+const proxy = { '/api': 'http://localhost:3000' }
+export default defineConfig({ plugins: [vue()], server: { proxy }, preview: { proxy } })

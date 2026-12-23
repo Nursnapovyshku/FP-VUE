@@ -1,9 +1,9 @@
 <script setup>
 import { useProjectsStore } from '../store/projects'
-import { useFilters } from '../composables/useFilters'
+import { useFilters, PAGE_SIZE } from '../composables/useFilters'
 import ProjectGrid from '../components/projects/ProjectGrid.vue'
 const store = useProjectsStore()
-const { filters, sorted, reset, load } = useFilters()
+const { filters, page, sorted, visible, reset, load } = useFilters()
 const opts = (list) => list.map((value) => ({ value, label: value }))
 const selects = [
   ['category', 'Category', opts(['Technology', 'Education', 'Healthcare', 'Environment', 'Finance', 'Social Impact', 'Entertainment', 'Business', 'Other'])],
@@ -23,5 +23,9 @@ const sorts = [{ value: 'newest', label: 'Newest first' }, { value: 'oldest', la
   </a-space>
   <a-alert v-if="store.error" type="error" :message="store.error"><template #action><a-button @click="load">Retry</a-button></template></a-alert>
   <a-skeleton v-else-if="store.loading" active />
-  <template v-else><p>{{ sorted.length }} projects found</p><ProjectGrid :projects="sorted" /></template>
+  <template v-else>
+    <p>{{ sorted.length }} projects found</p>
+    <ProjectGrid :projects="visible" />
+    <a-pagination v-model:current="page" :total="sorted.length" :page-size="PAGE_SIZE" :show-size-changer="false" hide-on-single-page style="margin-top: 24px; text-align: center" />
+  </template>
 </template>

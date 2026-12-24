@@ -11,7 +11,7 @@ const members = computed(() => store.projects.reduce((sum, p) => sum + p.current
 const categories = ['Technology', 'Education', 'Healthcare', 'Environment', 'Finance', 'Social Impact', 'Entertainment', 'Business', 'Other']
 </script>
 <template>
-  <section style="padding: 32px 0">
+  <section class="hero">
     <h1 style="font-size: 40px">Find the right people. Build something great.</h1>
     <p>Discover projects, connect with talented people, and turn your ideas into reality.</p>
     <a-space wrap>
